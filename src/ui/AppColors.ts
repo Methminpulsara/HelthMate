@@ -8,9 +8,9 @@ export const LIGHT_COLORS = {
   primaryText: '#FFFFFF',
   inputBg: '#F9FAFB',
   danger: '#DC2626',
-  water: '#2563EB',   
-  calories: '#DC2626',  // red (as in brief)
-  steps: '#16A34A',     // green
+  water: '#2563EB',    
+  calories: '#DC2626', 
+  steps: '#16A34A',    
 };
 
 export const DARK_COLORS = {
@@ -23,9 +23,9 @@ export const DARK_COLORS = {
   primaryText: '#FFFFFF',
   inputBg: '#111827',
   danger: '#F87171',
-  water: '#60A5FA',     // blue
-  calories: '#F87171',  // red
-  steps: '#4ADE80',     // green
+  water: '#60A5FA',   
+  calories: '#F87171', 
+  steps: '#4ADE80',    
 };
 
 export type AppThemeColors = typeof LIGHT_COLORS;
