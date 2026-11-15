@@ -1,4 +1,4 @@
-import { HealthRecord } from '../data/HealthRecordModel';
+import { HealthRecord } from '../data/HelthRecordModel';
 import {
   deleteHealthRecord,
   getAllHealthRecords,

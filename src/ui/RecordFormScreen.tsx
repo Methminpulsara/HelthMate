@@ -10,13 +10,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppThemeColors } from './AppColors';
-import { HealthRecord } from '../data/HealthRecordModel';
-import {
-  addRecordService,
-  editRecordService,
-  getTodayDate,
-  validateRecordInput,
-} from '../business/HealthService';
+import { HealthRecord } from '../data/HelthRecordModel';
+import {addRecordService, editRecordService, getTodayDate,validateRecordInput,} from '../services/HelthService';
 
 interface RecordFormScreenProps {
   colors: AppThemeColors;

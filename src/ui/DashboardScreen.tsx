@@ -8,8 +8,8 @@ import {
   getTodaySummary,
   STEPS_GOAL,
   WATER_GOAL_ML,
-} from '../business/HealthService';
-import { HealthRecord } from '../data/HealthRecordModel';
+} from '../services/HelthService';
+import { HealthRecord } from '../data/HelthRecordModel';
 
 interface DashboardScreenProps {
   records: HealthRecord[];

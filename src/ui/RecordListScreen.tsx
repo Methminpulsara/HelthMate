@@ -10,8 +10,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppThemeColors } from './AppColors';
-import { HealthRecord } from '../data/HealthRecordModel';
-import { filterRecordsByDate } from '../business/HealthService';
+import { HealthRecord } from '../data/HelthRecordModel';
+import { filterRecordsByDate } from '../services/HelthService';
 
 interface RecordListScreenProps {
   records: HealthRecord[];

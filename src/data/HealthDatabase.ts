@@ -1,6 +1,5 @@
 import * as SQLite from 'expo-sqlite';
-import { He } from './HealthRecordModel';
-
+import { HealthRecord } from './HelthRecordModel';
 const DB_NAME = 'healthmate.db';
 let databaseInstance: SQLite.SQLiteDatabase | null = null;
 
