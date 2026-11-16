@@ -10,6 +10,7 @@ import { DARK_COLORS, LIGHT_COLORS } from './src/ui/AppColors';
 import DashboardScreen from './src/ui/DashboardScreen';
 import RecordListScreen from './src/ui/RecordListScreen';
 import RecordFormScreen from './src/ui/RecordFormScreen';
+
 type ActiveTab = 'dashboard' | 'records' | 'form';
 
 function HealthMateMain() {
@@ -43,19 +44,41 @@ function HealthMateMain() {
     setActiveTab('form');
   }
 
+  function handleToggleTheme() {
+    setDarkMode((prev) => !prev);
+  }
+
+  function openNewRecordForm() {
+    setEditingRecord(null);
+    setActiveTab('form');
+  }
+
+  function goToDashboard() {
+    setActiveTab('dashboard');
+  }
+
+  function goToRecords() {
+    setActiveTab('records');
+  }
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.card }]} edges={['top', 'bottom']}>
       <StatusBar style={darkMode ? 'light' : 'dark'} />
 
       {/* Top Header with Light/Dark Theme Switch */}
-      <View style={[styles.header, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+      <View
+        style={[styles.header, { backgroundColor: colors.card, borderBottomColor: colors.border }]}
+      >
         <View>
           <Text style={[styles.appTitle, { color: colors.text }]}>HealthMate</Text>
           <Text style={[styles.appSub, { color: colors.subtext }]}>Personal Health Tracker</Text>
         </View>
         <TouchableOpacity
-          style={[styles.themeBtn, { borderColor: colors.border, backgroundColor: colors.inputBg }]}
-          onPress={() => setDarkMode(!darkMode)}
+          style={[
+            styles.themeBtn,
+            { borderColor: colors.border, backgroundColor: colors.inputBg },
+          ]}
+          onPress={handleToggleTheme}
         >
           <Ionicons
             name={darkMode ? 'sunny-outline' : 'moon-outline'}
@@ -73,11 +96,8 @@ function HealthMateMain() {
         <DashboardScreen
           records={records}
           colors={colors}
-          onGoAdd={() => {
-            setEditingRecord(null);
-            setActiveTab('form');
-          }}
-          onGoList={() => setActiveTab('records')}
+          onGoAdd={openNewRecordForm}
+          onGoList={goToRecords}
         />
       )}
 
@@ -97,18 +117,18 @@ function HealthMateMain() {
           onSaved={async () => {
             await loadRecords();
             setEditingRecord(null);
-            setActiveTab('dashboard');
+            goToDashboard();
           }}
           onCancel={() => {
             setEditingRecord(null);
-            setActiveTab('records');
+            goToRecords();
           }}
         />
       )}
 
       {/* Simple Bottom Navigation */}
       <View style={[styles.nav, { backgroundColor: colors.card, borderTopColor: colors.border }]}>
-        <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('dashboard')}>
+        <TouchableOpacity style={styles.navItem} onPress={goToDashboard}>
           <Ionicons
             name="home-outline"
             size={20}
@@ -124,7 +144,7 @@ function HealthMateMain() {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('records')}>
+        <TouchableOpacity style={styles.navItem} onPress={goToRecords}>
           <Ionicons
             name="list-outline"
             size={20}
@@ -140,13 +160,7 @@ function HealthMateMain() {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => {
-            setEditingRecord(null);
-            setActiveTab('form');
-          }}
-        >
+        <TouchableOpacity style={styles.navItem} onPress={openNewRecordForm}>
           <Ionicons
             name="add-circle-outline"
             size={20}

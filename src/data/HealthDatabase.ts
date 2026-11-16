@@ -1,6 +1,9 @@
 import * as SQLite from 'expo-sqlite';
 import { HealthRecord } from './HelthRecordModel';
+import { getLocalDateString } from '../utils/dateUtils';
+
 const DB_NAME = 'healthmate.db';
+
 let databaseInstance: SQLite.SQLiteDatabase | null = null;
 
 
@@ -13,12 +16,11 @@ async function openDb(): Promise<SQLite.SQLiteDatabase> {
 }
 
 
-function getTodayString(): string{
-    return new Date().toISOString().slice(0,10);
+export function getTodayDate(): string {
+  return getLocalDateString();
 }
-
 async function seedSampleRecords(db: SQLite.SQLiteDatabase) {
-  const todayStr = getTodayString();
+  const todayStr = getTodayDate();
 
   const starterRows: Array<[string, number, number, number]> = [
     [todayStr, 7850, 420, 2000],

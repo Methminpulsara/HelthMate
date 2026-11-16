@@ -6,13 +6,32 @@ import {
   updateHealthRecord,
 } from '../data/HealthDatabase';
 
+import { getLocalDateString } from '../utils/dateUtils';
+
+
+
 export const WATER_GOAL_ML = 2500;
 export const STEPS_GOAL = 10000;
 
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
-export function getTodayDate(): string {
-  return new Date().toISOString().slice(0, 10);
+export function getTodayDate():string{
+  return getLocalDateString();
+}
+function isValidDate(value: string): boolean {
+  if (!DATE_REGEX.test(value)) {
+    return false;
+  }
+
+  const year = Number(value.split('-')[0]);
+
+  const date = new Date(`${value}T00:00:00.000Z`);
+
+  return (
+    year > 0 &&
+    !isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
 }
 
 function checkWholeNumber(rawValue: string, emptyMsg: string, invalidMsg: string): string | null {
@@ -40,9 +59,9 @@ export function validateRecordInput(
   if (!cleanDate) {
     return 'Please enter a date (YYYY-MM-DD).';
   }
-  if (!DATE_REGEX.test(cleanDate)) {
-    return 'Date must be in YYYY-MM-DD format (example: 2026-08-18).';
-  }
+if (!isValidDate(cleanDate)) {
+  return 'Please enter a valid date (YYYY-MM-DD).';
+}
 
   const stepsError = checkWholeNumber(
     stepsText,
